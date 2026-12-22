@@ -1,0 +1,24 @@
+type: environment.insomnia.rest/5.0
+schema_version: "5.1"
+name: kong_ai_gateway_poc
+meta:
+  id: wrk_b4366180cc1a45b79d436e357e346444
+  created: 1797911636044
+  modified: 1797911636044
+  description: ""
+environments:
+  name: Base Environment
+  meta:
+    id: env_48bab2b4018876500cc17b0df523ad00503999d1
+    created: 1797911636045
+    modified: 1797912109946
+    isPrivate: false
+  data:
+    AUTHRORIZATION_URL: 
+    ACCESS_TOKEN_URL: 
+    CLIENT_ID: 
+    CLIENT_SECRET: 
+    REDIRECT_URL: http://localhost
+    SCOPE: openid {{_.CLIENT_ID}}/.default
+    NVIDIA_API_KEY: 
+    TENCENT_API_KEY: 

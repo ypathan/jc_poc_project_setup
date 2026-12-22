@@ -1,0 +1,226 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: api_testing
+meta:
+  id: wrk_8066e0477e4d457e86cad145f6f83f17
+  created: 1797577163699
+  modified: 1797577163699
+  description: ""
+collection:
+  - url: https://tokenhub-intl.tencentcloudmaas.com/v1/chat/completions
+    name: tencent_direct
+    meta:
+      id: req_dee58ea04ddb4d3389d0e98e5ffc7fe9
+      created: 1797577216864
+      modified: 1797912123357
+      isPrivate: false
+      description: ""
+      sortKey: -1797577216864
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        		"model": "deepseek-v4.1-flash-1017",
+        		"messages": [
+        		{"role": "system", "content": "You are a helpful assistant."},
+        			{"role": "user", "content": "Hello"}
+        			],
+        			"thinking": {"type": "disabled"},
+        			"stream": false
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: "{{ _.TENCENT_API_KEY }}"
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://yousuf-proxmox-primary.tailb90a4c.ts.net/chat/completions
+    name: kong_tencent_deepseek
+    meta:
+      id: req_177466f78cbe479889a4c4fd802d62a2
+      created: 1797577302139
+      modified: 1797912207920
+      isPrivate: false
+      description: ""
+      sortKey: -1797577216764
+    method: POST
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "messages": [ { "role": "user", "content": "Hello" } ]
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: model
+        value: tencent-deepseek
+        description: ""
+        disabled: false
+    authentication:
+      type: oauth2
+      grantType: authorization_code
+      accessTokenUrl: "{{ _.ACCESS_TOKEN_URL }}"
+      authorizationUrl: "{{ _.AUTHRORIZATION_URL }}"
+      clientId: "{{ _.CLIENT_ID }}"
+      clientSecret: "{{ _.CLIENT_SECRET }}"
+      scope: "{{ _.SCOPE }}"
+      redirectUrl: "{{ _.REDIRECT_URL }}"
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://integrate.api.nvidia.com/v1/chat/completions
+    name: nvidia_direct
+    meta:
+      id: req_ad6d53a108e1454891036a11c19a7f27
+      created: 1797577329158
+      modified: 1797912131815
+      isPrivate: false
+      description: ""
+      sortKey: -1797577329158
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+                "model": "thinkingmachines/inkling-2-small",
+                "messages": [ {"role": "user", "content": "Hello"} ]
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    authentication:
+      type: bearer
+      token: "{{ _.NVIDIA_API_KEY }}"
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://yousuf-proxmox-primary.tailb90a4c.ts.net/chat/completions
+    name: kong_nvidia_inkling
+    meta:
+      id: req_13cfc5dfdcd1463e8cf015f5987a37d7
+      created: 1797912183976
+      modified: 1797912202684
+      isPrivate: false
+      description: ""
+      sortKey: -1797577216714
+    method: POST
+    body:
+      mimeType: application/json
+      text: |
+        {
+          "messages": [ { "role": "user", "content": "Hello" } ]
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: model
+        value: inkling-nvidia
+        description: ""
+        disabled: false
+    authentication:
+      type: oauth2
+      grantType: authorization_code
+      accessTokenUrl: "{{ _.ACCESS_TOKEN_URL }}"
+      authorizationUrl: "{{ _.AUTHRORIZATION_URL }}"
+      clientId: "{{ _.CLIENT_ID }}"
+      clientSecret: "{{ _.CLIENT_SECRET }}"
+      scope: "{{ _.SCOPE }}"
+      redirectUrl: "{{ _.REDIRECT_URL }}"
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_caae05aa690d74da84de1b55a37c1caab6180831
+    created: 1797577163701
+    modified: 1797912314315
+  cookies:
+    - id: 3de3c0dd-f8e6-41af-9f5d-83c923540afd
+      key: stsservicecookie
+      value: estsfd
+      domain: login.microsoftonline.com
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+    - id: e6828751-ca94-4bcf-a7df-0a6c9ce886f5
+      key: authorization
+      value: AQAAJDtrG7VQpsM-hmd_4EOidvM5cntwiigv4aiR5fotyYft6yRrAAAAAADoAAAgz9FHjof6luMQu-cNt3u4AAAAI8gE2j7NRRkS4SxXbxK-ywhBxiEzWl4HR8tjxnIJriH-_TK6zHMxKavW1a8rdycNUgQJDQZ6fXtEzgLoxwCdMYLutKjh56waPsozkwyzwJUuuGxP12mDXAcqVt1DCXyJSK7z95AzKq39gf0ph79o2Q3UY_b20mfd9_OKJfR3bl8nf6Ztwzv0YCV1pkGlfNilgDdUKAy9BwEMYxuzhkvHOlokYMwtC79zF4clpzUn2Iuo1we2rXSRlzo4ak74tz
+      domain: yousuf-proxmox-primary.tailb90a4c.ts.net
+      path: /
+      secure: false
+      httpOnly: true
+      hostOnly: true
+    - id: 34c877d8-c2b7-4da9-b140-951a613142e2
+      key: buid
+      value: 1.AVYA8EGgXovXg0aZh3Sh2_2R4w5VF0dbCfBHtmfX7Ke02icAAABWAA.BgABGgEAAAAzF5YPKPwSTqC8XzWCiRLNRXZvU3RzQXJ0aWZhY3RzAwAAAAAArcQOz42X-e5r4HsUkRrjpvRxRKdVOq4Bnt9PNSCYzBjfZ-rCCPg1HpSvpEsKdbKvUZvMs5vEsNnHYIGMSrZfY647OMWpVbc8nJP4xtg4JcjLg5ydeGkA_P3uPLeQ7NlA3sLTsXEhutH5BTL0Ch--9t5b9jK0nnsH639qI84ssurtJ-m07Jrj2DcxyAt8H77hX79FwyeSkj9rw7QoI4p_P14bXThsWPYRmzK2vc1GV4vxyZogLk_SDG8lbC9KXVE5hyQ1KD8bz-jlIDxWhRYMH26dPBPJ_KXUHSo8fXmpRjwTqGQ0yyF6A91uYKP5njYXq1ZYXy01swRfz2Cx1EkMpaoIDHptq_-LbHM6pXdbKIssw_Z4-l_gB3jDx6K_b0y9SZTIbmIlUekcs11-olxVMk-8Cip-bqD-XZOKeWlinX_uNagEhYOONrOdc3g-yc1d20g0EFxRT0d2_yVleWQmk_HoYKGOiQMIhaqbHfdjNlep1unMDNi7Ejv9vX2GADnDVluChzt-lwKqgFclqdmENPKU92H4AzMZGZI358BNmnCuC5ZD7fczFvkMd8LJuCtAlsEJcUsV03o5IK6pFoUOaacbDKi9LnBfBe6p7-zU9JYIsNpr84JJwEBcFvlgaLM-Tka9rPYhrGUisNEYBZxhdGFhiNfKeXJAga5jfJ11QMggAA
+      domain: yousuf-proxmox-primary.tailb90a4c.ts.net
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+    - id: ab82c5ed-0971-4a5e-ae39-318b5bd87b85
+      key: fpc
+      value: AtD82p75zOtBvcAEreiUIhMxQ6HLAQAAACPftuIOAAAAovaQcwEAAADt4rbiDgAAAA
+      domain: yousuf-proxmox-primary.tailb90a4c.ts.net
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+    - id: f1da60d8-229e-4a19-a4e7-3f52f8f65cd6
+      key: x-ms-gateway-slice
+      value: estsfd
+      domain: yousuf-proxmox-primary.tailb90a4c.ts.net
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+    - id: 49f73f5b-cdcc-4677-bf16-d916efc5dc01
+      key: fpc
+      value: AtD82p75zOtBvcAEreiUIhPFUZc8AgAAAKDtu-IOAAAA
+      domain: login.microsoftonline.com
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+    - id: f7ca226d-074f-4a69-8e40-7a0efeed542c
+      key: x-ms-gateway-slice
+      value: estsfd
+      domain: login.microsoftonline.com
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_caae05aa690d74da84de1b55a37c1caab6180831
+    created: 1797577163700
+    modified: 1797838332805
+    isPrivate: false
