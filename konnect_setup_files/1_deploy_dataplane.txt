@@ -1,0 +1,5 @@
+in dataplane, need to add this if using AWS Secrets Manager
+
+-e "AWS_ACCESS_KEY_ID=<some_key>" \
+-e "AWS_SECRET_ACCESS_KEY=<some_key>" \
+

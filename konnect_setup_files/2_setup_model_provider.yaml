@@ -1,0 +1,23 @@
+ai_gateway_model_providers:
+  - ref: openaicompatible-tencent
+    ai_gateway: !lookup
+      id: e4b2e6a4-80e1-4fe7-8eaf-09fbed2366db
+    kongctl:
+      namespace: default
+    name: openaicompatible-tencent
+    display_name: openaicompatible-tencent
+    type: openai
+    labels: {}
+    config:
+      auth:
+        headers:
+          - name: Authorization
+        params: []
+        type: basic
+
+# --- first time setup ----
+# kongctl adopt ai-gateway model-providers 09fefa3f-66f1-45ba-aea7-1f4abe2b8120 --gateway-id e4b2e6a4-80e1-4fe7-8eaf-09fbed2366db --namespace default --region sg
+#
+#
+# ---- apply config--------
+# kongctl apply -f __filename__.yaml --region sg

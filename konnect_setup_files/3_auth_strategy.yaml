@@ -1,0 +1,33 @@
+ai_gateway_auth_strategies:
+  - ref: kong_allow_team_b_only
+    ai_gateway: !lookup {id: e4b2e6a4-80e1-4fe7-8eaf-09fbed2366db}
+    display_name: kong_allow_team_b_only
+    name: kong_allow_team_b_only
+    type: openid-connect
+    config:
+      issuer: "https://login.microsoftonline.com/<tenant_id>/v2.0"
+      client_id:
+        - "<CLIENT_ID>"
+      client_secret:
+        - !secret {source: !env ENTRA_CLIENT_SECRET}
+      auth_methods:
+        - authorization_code
+        - bearer
+      redirect_uri:
+        - "https://<kong_dataplane_node>/chat/completions"
+      scopes:
+        - openid
+        - "<client_id>/.default"
+      cache_tokens_salt: "<some_secret_password>"
+      groups_required:
+        - groupB #entra id group name
+      credential_claim:
+        - email
+
+#====== put secret key in env variable ============
+# export ENTRA_CLIENT_SECRET="<YOUR_ENTRA_CLIENT_SECRET>"
+#
+#====== apply auth startegy ============
+# kongctl apply -f auth_strategy.yaml --region sg
+
+

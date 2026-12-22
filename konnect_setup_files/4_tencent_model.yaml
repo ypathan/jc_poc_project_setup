@@ -1,0 +1,70 @@
+ai_gateway_models:
+  - ref: tencent-deepseek
+    ai_gateway: !lookup
+      id: e4b2e6a4-80e1-4fe7-8eaf-09fbed2366db
+    kongctl:
+      namespace: default
+    name: tencent-deepseek
+    display_name: tencent-deepseek
+    type: model
+    labels: {}
+    config:
+      balancer:
+        algorithm: round-robin
+        connect_timeout: 60000
+        fail_timeout: 10000
+        failover_criteria:
+          - error
+          - timeout
+        max_fails: 0
+        read_timeout: 60000
+        retries: 5
+        slots: 10000
+        write_timeout: 60000
+      listed: true
+      logging:
+        payloads: false
+      model:
+        name_header: true
+      response_streaming: allow
+      route:
+        headers:
+          model:
+            - tencent-deepseek
+        https_redirect_status_code: 426
+        model:
+          header_param: model
+        preserve_host: false
+        protocols:
+          - http
+          - https
+        regex_priority: 0
+        request_buffering: true
+        response_buffering: true
+        strip_path: true
+    enabled: true
+    formats:
+      - type: '*'
+    capabilities:
+      - '*'
+    targets:
+      - allow_auth_override: false
+        config:
+          type: openai
+          upstream_url: https://tokenhub-intl.tencentcloudmaas.com/v1/chat/completions
+        name: deepseek-v4.1-flash-1017
+        provider: openaicompatible-tencent
+        weight: 100
+    policies: []
+    datastores: []
+    access:
+      auth_strategies:
+        - kong_allow_team_b_only
+
+# ============ run this for first time setup only ==================
+# kongctl adopt ai-gateway models 53d960cc-afb3-4810-b1dc-4519d0f688eb --gateway-id e4b2e6a4-80e1-4fe7-8eaf-09fbed2366db --namespace default --region sg
+#
+
+# ============ apply config ===================
+# kongctl apply -f tencent-deepseek.yaml --region sg
+
